@@ -32,13 +32,6 @@ base64 -w0 cookies.txt        # আউটপুটটি YTDLP_COOKIES_B64 হ�
 ```
 `cookies.txt` কখনো Git-এ commit করবেন না (`.gitignore`-এ আছে)।
 
-## Keep-awake bot (Render free tier)
-`.github/workflows/keep-render-awake.yml` GitHub Actions workflow প্রতি ১০ মিনিটে
-`https://universal-save.onrender.com`-এ ping পাঠিয়ে সার্ভিসটিকে জাগিয়ে রাখে
-(Render free tier ১৫ মিনিট ট্রাফিক ছাড়া ঘুমিয়ে যায়)। workflow-টি শুধু `main` ব্রান্চে
-merge করলেই চালু হয়; Actions ট্যাব থেকে **Run workflow** দিয়ে ম্যানুয়ালি টেস্ট করা যায়।
-URL বদলালে workflow ফাইলে `BASE` এডিট করুন।
-
 ## API
 | Method | Path | বিবরণ |
 |---|---|---|
