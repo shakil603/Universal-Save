@@ -1,0 +1,42 @@
+name: Keep Render Awake
+
+# Render free tier spins the service down after 15 minutes without traffic.
+# This workflow pings it every 10 minutes so it never sleeps.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Ping Render service
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping https://universal-save.onrender.com
+        run: |
+          BASE='https://universal-save.onrender.com'
+          get_code() {
+            curl -sS -o /dev/null -w '%{http_code}' --max-time 60 "$1" || true
+          }
+
+          code="$(get_code "$BASE/api/health")"
+          echo "GET /api/health -> ${code:-000}"
+
+          if [ -z "$code" ] || [ "$code" = '000' ]; then
+            code="$(get_code "$BASE/")"
+            echo "GET /           -> ${code:-000}"
+          fi
+
+          if [ -z "$code" ] || [ "$code" = '000' ]; then
+            echo '::error::Render service is unreachable (deleted, out of free hours, or wrong URL)'
+            exit 1
+          fi
+
+          case "$code" in
+            2*|3*) echo "Service is awake (HTTP $code)" ;;
+            *)     echo "Answered HTTP $code - the request still counted as traffic, so the service is awake" ;;
+          esac
