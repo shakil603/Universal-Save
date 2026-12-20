@@ -4,7 +4,9 @@ name: Keep Render Awake
 # This workflow pings it every 10 minutes so it never sleeps.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    # Every 10 minutes, offset from :00 — GitHub's scheduler is heavily
+    # loaded at the top of each hour and delays/misses runs there.
+    - cron: '4,14,24,34,44,54 * * * *'
   workflow_dispatch:
 
 permissions:
